@@ -1,0 +1,146 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ConfTech: API",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/src/ConfTech.Api/ConfTech.Api.csproj"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/src/ConfTech.Api"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "conftech-api",
+        "pattern": {
+          "regexp": "^(.*)$",
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*Now listening on:.*",
+          "endsPattern": ".*Application started\\."
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "conftech"
+      }
+    },
+    {
+      "label": "ConfTech: Site da empresa",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/src/ConfTech.Web/ConfTech.Web.csproj",
+        "--",
+        "--urls",
+        "http://localhost:5081"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/src/ConfTech.Web"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "conftech-web",
+        "pattern": {
+          "regexp": "^(.*)$",
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*Now listening on:.*",
+          "endsPattern": ".*Application started\\."
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "conftech"
+      }
+    },
+    {
+      "label": "ConfTech: App web para Android",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "${workspaceFolder}/src/ConfTech.Mobile/ConfTech.Mobile.csproj",
+        "--",
+        "--urls",
+        "http://0.0.0.0:5082"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/src/ConfTech.Mobile"
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "conftech-mobile-web",
+        "pattern": {
+          "regexp": "^(.*)$",
+          "message": 1
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*Now listening on:.*",
+          "endsPattern": ".*Application started\\."
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "conftech"
+      }
+    },
+    {
+      "label": "ConfTech: Site + API + App Android",
+      "dependsOn": [
+        "ConfTech: API",
+        "ConfTech: Site da empresa",
+        "ConfTech: App web para Android"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "ConfTech: Abrir emulador Pixel 9",
+      "type": "process",
+      "command": "C:/Program Files (x86)/Android/android-sdk/emulator/emulator.exe",
+      "args": [
+        "-avd",
+        "VanderTech_Pixel9_API36"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "ConfTech: Build e instalar app Android",
+      "type": "process",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/instalar-android.ps1"
+      ],
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

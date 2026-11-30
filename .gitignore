@@ -1,0 +1,21 @@
+# Build outputs
+**/bin/
+**/obj/
+.vs/
+.vscode/*.user
+*.user
+*.suo
+
+# Local data and process state
+src/ConfTech.Api/data/*.json
+.processes
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+**/secrets.json
+
+# IDE and OS files
+.DS_Store
+Thumbs.db

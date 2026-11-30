@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ConfTech.Mobile.Android.MainPage"
+             Title="ConfTech Pedidos"
+             BackgroundColor="#f5f7f6">
+    <Grid RowDefinitions="*,Auto">
+        <WebView x:Name="OrderWebView" Grid.Row="0" />
+        <Grid x:Name="ErrorPanel" Grid.Row="0" IsVisible="False" Padding="24" BackgroundColor="#f5f7f6">
+            <VerticalStackLayout Spacing="14" VerticalOptions="Center">
+                <Label Text="Não foi possível abrir o ConfTech" FontSize="22" FontAttributes="Bold" TextColor="#17352f" HorizontalTextAlignment="Center" />
+                <Label Text="Confirme que a API e o site mobile estão rodando no VS Code e tente novamente." FontSize="14" TextColor="#68766f" HorizontalTextAlignment="Center" />
+                <Button Text="Tentar novamente" Clicked="OnRetryClicked" BackgroundColor="#c9ee71" TextColor="#19382f" />
+            </VerticalStackLayout>
+        </Grid>
+        <Label Grid.Row="1" Text="ConfTech · Pedidos B2B" FontSize="10" TextColor="#718078" HorizontalTextAlignment="Center" Padding="8" BackgroundColor="White" />
+    </Grid>
+</ContentPage>
